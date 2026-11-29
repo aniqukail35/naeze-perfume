@@ -13,6 +13,8 @@ class Product extends Model
         'name',
         'description',
         'price',
-        'gender_category'
+        'gender_category',
+        'stock',
+        'image',
     ];
 }

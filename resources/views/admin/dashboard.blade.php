@@ -14,6 +14,12 @@
             <h1 class="text-lg font-bold tracking-wide">NAEZE PERFUMES — OWNER DASHBOARD</h1>
             <p class="text-xs text-gray-400">Centralized Order &amp; Sales Management</p>
         </div>
+        <div class="flex items-center gap-5 text-sm">
+    <a href="{{ route('admin.dashboard') }}" class="text-white font-semibold underline underline-offset-4">Orders</a>
+    <a href="{{ route('admin.products.index') }}" class="text-gray-300 hover:text-white">Products</a>
+    <a href="{{ url('/') }}" class="text-gray-300 hover:text-white">View Storefront</a>
+    <!-- existing Logout form -->
+        </div>
         <div class="flex items-center gap-4 text-sm">
             <a href="{{ url('/') }}" class="text-gray-300 hover:text-white">View Storefront</a>
             <form method="POST" action="{{ route('logout') }}">
