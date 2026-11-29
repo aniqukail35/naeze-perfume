@@ -15,6 +15,7 @@
         <a href="/" style="color: #ccc; text-decoration: none; font-size: 14px; font-weight: bold;">Storefront</a>
         <a href="/quiz" style="color: #ccc; text-decoration: none; font-size: 14px; font-weight: bold;">Scent Quiz</a>
         <a href="/layering-lab" style="color: #ccc; text-decoration: none; font-size: 14px; font-weight: bold;">Layering Lab</a>
+        <a href="{{ route('orders.history') }}" style="color: #ccc; text-decoration: none; font-size: 14px; font-weight: bold;">My Orders</a>
         <a href="/cart" style="color: #fff; text-decoration: none; font-size: 14px; font-weight: bold; display: flex; align-items: center; gap: 6px;">
             🛒 
             @if($cartCount > 0)

@@ -6,6 +6,7 @@ use App\Http\Controllers\LayeringLabController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\CustomerOrderController;
 
 Route::get('/quiz', [QuizController::class, 'showQuiz']);
 Route::post('/quiz/submit', [QuizController::class, 'calculateRecommendation'])->name('quiz.submit');
@@ -28,4 +29,7 @@ Route::post('/cart/update/{id}', [CartController::class, 'update'])->name('cart.
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
 Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 Route::patch('/orders/{order}/status', [AdminDashboardController::class, 'updateStatus'])->name('orders.updateStatus');
+});
+Route::middleware(['auth'])->group(function () {
+Route::get('/my-orders', [CustomerOrderController::class, 'index'])->name('orders.history');
 });
