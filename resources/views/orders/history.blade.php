@@ -16,7 +16,7 @@
 
         <div class="flex items-center gap-5 text-sm">
             <a href="{{ url('/') }}" class="text-gray-300 hover:text-white">Storefront</a>
-            <a href="{{ url('/scent-quiz') }}" class="text-gray-300 hover:text-white">Scent Quiz</a>
+            <a href="{{ url('/quiz') }}" class="text-gray-300 hover:text-white">Scent Quiz</a>
             <a href="{{ url('/layering-lab') }}" class="text-gray-300 hover:text-white">Layering Lab</a>
             <a href="{{ route('orders.history') }}" class="text-white font-semibold underline underline-offset-4">My Orders</a>
             <a href="{{ url('/cart') }}" class="text-gray-300 hover:text-white">Cart</a>

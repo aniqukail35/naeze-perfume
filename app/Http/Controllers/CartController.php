@@ -4,6 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Models\Order;
+use App\Models\OrderItem;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class CartController extends Controller
 {
@@ -57,16 +61,69 @@ class CartController extends Controller
     return redirect()->route('cart.index');
 }
     public function checkout()
-    {
-        // Require user login before placing an order
-        if (!auth()->check()) {
-            return redirect()->route('login')->with('error', 'Please login to complete your purchase.');
-        }
-
-        // Clear the session cart upon successful checkout
-        session()->forget('cart');
-        return view('cart.success');
+{
+    if (!Auth::check()) {
+        return redirect()->route('login')->with('error', 'Please sign in to complete your order.');
     }
+
+    $cart = session()->get('cart', []);
+    if (empty($cart)) {
+        return redirect()->route('cart.index')->with('error', 'Your shopping bag is empty.');
+    }
+
+    try {
+        DB::transaction(function () use ($cart) {
+            $total = 0;
+            $resolvedItems = [];
+
+            foreach ($cart as $id => $item) {
+                $product = Product::where('id', $id)->lockForUpdate()->first();
+                if (!$product) {
+                    throw new \Exception("Product '{$item['name']}' is no longer available.");
+                }
+                if ($product->stock < $item['quantity']) {
+                    throw new \Exception("Only {$product->stock} bottle(s) left for {$product->name}.");
+                }
+
+                $total += $product->price * $item['quantity'];
+                $resolvedItems[] = [
+                    'product'  => $product,
+                    'quantity' => $item['quantity'],
+                ];
+            }
+
+            $order = Order::create([
+                'user_id'      => Auth::id(),
+                'total_amount' => $total,
+                'status'       => 'Pending',
+            ]);
+
+            foreach ($resolvedItems as $entry) {
+                $product = $entry['product'];
+                $qty = $entry['quantity'];
+
+                OrderItem::create([
+                    'order_id'        => $order->id,
+                    'product_id'      => $product->id,
+                    'product_name'    => $product->name,
+                    'gender_category' => $product->gender_category ?? 'Unisex',
+                    'price'           => $product->price,
+                    'quantity'        => $qty,
+                ]);
+
+                $product->decrement('stock', $qty);
+            }
+        });
+
+        session()->forget('cart');
+
+        return redirect()
+            ->route('orders.history')
+            ->with('success', 'Thank you! Your NAEZE order has been confirmed.');
+    } catch (\Exception $e) {
+        return redirect()->route('cart.index')->with('error', $e->getMessage());
+    }
+}
     public function update(Request $request, $id)
 {
     $cart = session()->get('cart', []);
