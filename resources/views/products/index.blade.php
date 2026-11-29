@@ -1,33 +1,172 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Naeze Perfumes - Storefront</title>
-</head>
-<body style="font-family: Arial, sans-serif; padding: 40px; text-align: center; background-color: #f9f9f9;">
-    @include('partials.navbar')
-    <h1>Welcome to Naeze Perfumes</h1>
-    <p>Discover your signature scent with our curated collection.</p>
+@extends('layouts.app')
 
-    <!-- Debug message to check if products exist -->
-    <p style="color: #888; font-size: 14px; margin-top: 10px;">Total products found: {{ $products->count() }}</p>
+@section('title', 'NAEZE — Scent Is Your Signature')
 
-    <div style="display: flex; justify-content: center; gap: 20px; margin-top: 30px; flex-wrap: wrap;">
-        @forelse($products as $product)
-            <div style="border: 1px solid #ddd; padding: 20px; border-radius: 8px; width: 250px; text-align: left; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-                <!-- Clickable Product Title -->
-                <h3 style="margin-top: 0;">
-                    <a href="{{ route('products.show', $product->id) }}" style="color: #333; text-decoration: none;">{{ $product->name }}</a>
-                </h3>
-                <p style="color: #666; font-size: 14px; min-height: 40px;">{{ $product->description }}</p>
-                <p style="font-weight: bold; color: #b22222; font-size: 16px;">RM {{ number_format($product->price, 2) }}</p>
-                <span style="background: #eee; padding: 4px 8px; font-size: 12px; border-radius: 4px; color: #555;">{{ $product->gender_category }}</span>
+@section('content')
+    @php
+        $fallbackImages = [
+            'images/naeze/bottle_noir_faceted_1795964949523.jpg',
+            'images/naeze/bottle_ivory_minimal_1795964948866.jpg',
+            'images/naeze/bottle_obsidian_dark_1795964947527.jpg',
+            'images/naeze/bottle_atelier_duo_1795964950688.jpg',
+        ];
+    @endphp
+
+    <!-- 1. ASYMMETRIC SPLIT-SCREEN HERO -->
+    <section class="border-b border-neutral-200 bg-white">
+        <div class="mx-auto grid max-w-[1440px] grid-cols-1 items-stretch lg:grid-cols-12">
+            <div class="flex flex-col justify-between px-5 py-14 sm:px-8 lg:col-span-6 lg:px-12 lg:py-24">
+                <div class="text-xs tracking-[0.18em] text-neutral-500 uppercase">
+                    Collection 01 &middot; Extrait de Parfum
+                </div>
+
+                <div class="my-10 lg:my-14">
+                    <h1 class="font-editorial font-light tracking-[-0.02em] text-neutral-950 leading-[0.98]" style="font-size: clamp(2.85rem, 5.4vw, 4.9rem);">
+                        SCENT IS YOUR SIGNATURE.
+                    </h1>
+                    <p class="mt-7 max-w-md text-[15px] leading-relaxed text-neutral-600">
+                        NAEZE is an independent luxury fragrance house built on architectural restraint.
+                        Small-batch extraits formulated to sit close to skin and linger long after you leave the room.
+                    </p>
+
+                    <div class="mt-10 flex flex-wrap items-center gap-4">
+                        <a href="#collection" class="bg-neutral-950 text-white px-7 py-4 text-xs tracking-[0.16em] uppercase hover:bg-neutral-800 transition">
+                            Explore Collection &rarr;
+                        </a>
+                        <a href="{{ url('/quiz') }}" class="border border-neutral-950 text-neutral-950 px-7 py-4 text-xs tracking-[0.16em] uppercase hover:bg-neutral-950 hover:text-white transition">
+                            Find Your Match
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-x-8 gap-y-2 border-t border-neutral-100 pt-6 text-[11px] tracking-[0.14em] text-neutral-500 uppercase">
+                    <span>50ml Extrait Concentration</span>
+                    <span>{{ $products->count() }} Signature Scents</span>
+                    <span>Crafted for Layering</span>
+                </div>
             </div>
-        @empty
-            <p style="color: red; font-weight: bold;">No products found in the database yet!</p>
-        @endforelse
-    </div>
 
-</body>
-</html>
+            <div class="relative min-h-[420px] bg-neutral-100 lg:col-span-6 lg:border-l lg:border-neutral-200">
+                <img src="{{ asset('images/naeze/hero_campaign_bottle_1795964946291.jpg') }}"
+                     alt="NAEZE Extrait de Parfum Campaign"
+                     class="h-full w-full object-cover grayscale contrast-[1.04]">
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SIGNATURE PERFUME COLLECTION -->
+    <section id="collection" class="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-neutral-200 pb-8 mb-12">
+            <div>
+                <p class="text-[11px] tracking-[0.18em] text-neutral-500 uppercase">The Permanent Collection</p>
+                <h2 class="mt-2 font-editorial text-4xl sm:text-5xl font-light text-neutral-950">Curated Extraits</h2>
+            </div>
+            <p class="text-xs text-neutral-500 max-w-sm">
+                Each composition is bottled in small runs and designed to wear solo or paired in the NAEZE Layering Lab.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+            @forelse($products as $index => $product)
+                @php
+                    if ($product->image) {
+                        $imgUrl = \Illuminate\Support\Str::startsWith($product->image, ['http', 'images/', '/'])
+                            ? asset($product->image)
+                            : asset('storage/' . $product->image);
+                    } else {
+                        $imgUrl = asset($fallbackImages[$index % count($fallbackImages)]);
+                    }
+                @endphp
+
+                <div class="group flex flex-col">
+                    <!-- Product Image -->
+                    <a href="{{ route('products.show', $product->id) }}" class="relative block aspect-[3/4] overflow-hidden bg-neutral-100">
+                        <img src="{{ $imgUrl }}"
+                             alt="{{ $product->name }}"
+                             class="h-full w-full object-cover grayscale contrast-[1.04] transition duration-500 group-hover:scale-105 group-hover:grayscale-0">
+
+                        <span class="font-mono-num absolute top-4 left-4 bg-white/90 px-2.5 py-1 text-[10px] tracking-[0.14em] text-neutral-900 uppercase">
+                            No. {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
+                        </span>
+
+                        @if(isset($product->stock) && $product->stock <= 0)
+                            <span class="absolute top-4 right-4 bg-neutral-950 px-2.5 py-1 text-[10px] tracking-[0.14em] text-white uppercase">
+                                Sold Out
+                            </span>
+                        @endif
+                    </a>
+
+                    <!-- Product Details -->
+                    <div class="mt-5 flex flex-1 flex-col justify-between">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-2">
+                                <a href="{{ route('products.show', $product->id) }}" class="font-editorial text-2xl text-neutral-950 hover:underline underline-offset-4">
+                                    {{ $product->name }}
+                                </a>
+                                <span class="font-mono-num text-xs text-neutral-900">
+                                    RM {{ number_format($product->price, 2) }}
+                                </span>
+                            </div>
+
+                            <p class="mt-1 text-[11px] tracking-[0.14em] text-neutral-400 uppercase">
+                                {{ $product->gender_category ?? 'Unisex' }} &middot; Extrait de Parfum
+                            </p>
+
+                            <p class="mt-3 text-xs leading-relaxed text-neutral-600 line-clamp-2">
+                                {{ $product->description }}
+                            </p>
+                        </div>
+
+                        <!-- Add to Bag Button -->
+                        <div class="mt-5 pt-4 border-t border-neutral-100">
+                            @if(!isset($product->stock) || $product->stock > 0)
+                                <form action="{{ route('cart.add', $product->id) }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="w-full border border-neutral-950 bg-white py-2.5 text-[11px] tracking-[0.16em] uppercase text-neutral-950 hover:bg-neutral-950 hover:text-white transition">
+                                        Add to Bag
+                                    </button>
+                                </form>
+                            @else
+                                <button disabled class="w-full border border-neutral-200 bg-neutral-100 py-2.5 text-[11px] tracking-[0.16em] uppercase text-neutral-400 cursor-not-allowed">
+                                    Out of Stock
+                                </button>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="col-span-full py-16 text-center text-sm text-neutral-500">
+                    No fragrances in the catalog yet. Add your first perfume from the Owner Dashboard.
+                </div>
+            @endforelse
+        </div>
+    </section>
+
+    <!-- 3. EDITORIAL LAYERING LAB & QUIZ CALLOUT -->
+    <section class="border-t border-neutral-200 bg-stone-100">
+        <div class="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-6 min-h-[380px] bg-neutral-200">
+                <img src="{{ asset('images/naeze/story_editorial_atelier_1795964948478.jpg') }}"
+                     alt="NAEZE Fragrance Layering Atelier"
+                     class="h-full w-full object-cover grayscale contrast-[1.04]">
+            </div>
+            <div class="lg:col-span-6 flex flex-col justify-center px-5 py-16 sm:px-10 lg:px-16">
+                <p class="text-[11px] tracking-[0.18em] text-neutral-500 uppercase">Bespoke Scent Architecture</p>
+                <h2 class="mt-3 font-editorial text-4xl sm:text-5xl font-light text-neutral-950 leading-tight">
+                    Compose Your Own Layering Accord.
+                </h2>
+                <p class="mt-5 text-sm leading-relaxed text-neutral-600 max-w-md">
+                    Not sure where to begin? Take our Personality Scent Quiz for an instant match, or step into the Interactive Layering Lab to blend two NAEZE bottles into a custom signature.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <a href="{{ url('/layering-lab') }}" class="bg-neutral-950 text-white px-6 py-3.5 text-xs tracking-[0.16em] uppercase hover:bg-neutral-800 transition">
+                        Open Layering Lab &rarr;
+                    </a>
+                    <a href="{{ url('/quiz') }}" class="border border-neutral-950 text-neutral-950 px-6 py-3.5 text-xs tracking-[0.16em] uppercase hover:bg-neutral-950 hover:text-white transition">
+                        Take Scent Quiz
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+@endsection
