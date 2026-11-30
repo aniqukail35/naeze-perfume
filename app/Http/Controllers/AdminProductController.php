@@ -28,10 +28,15 @@ class AdminProductController extends Controller
             'stock'           => 'required|integer|min:0',
             'description'     => 'nullable|string',
             'image'           => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'hover_image'     => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')->store('products', 'public');
+        }
+
+        if ($request->hasFile('hover_image')) {
+            $validated['hover_image'] = $request->file('hover_image')->store('products', 'public');
         }
 
         Product::create($validated);
@@ -55,6 +60,7 @@ class AdminProductController extends Controller
             'stock'           => 'required|integer|min:0',
             'description'     => 'nullable|string',
             'image'           => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'hover_image'     => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         if ($request->hasFile('image')) {
@@ -62,6 +68,13 @@ class AdminProductController extends Controller
                 Storage::disk('public')->delete($product->image);
             }
             $validated['image'] = $request->file('image')->store('products', 'public');
+        }
+
+        if ($request->hasFile('hover_image')) {
+            if ($product->hover_image && Storage::disk('public')->exists($product->hover_image)) {
+                Storage::disk('public')->delete($product->hover_image);
+            }
+            $validated['hover_image'] = $request->file('hover_image')->store('products', 'public');
         }
 
         $product->update($validated);
@@ -75,6 +88,10 @@ class AdminProductController extends Controller
     {
         if ($product->image && Storage::disk('public')->exists($product->image)) {
             Storage::disk('public')->delete($product->image);
+        }
+
+        if ($product->hover_image && Storage::disk('public')->exists($product->hover_image)) {
+            Storage::disk('public')->delete($product->hover_image);
         }
 
         $product->delete();

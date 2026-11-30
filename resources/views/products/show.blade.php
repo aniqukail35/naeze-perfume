@@ -10,14 +10,18 @@
             'images/naeze/bottle_obsidian_dark_1795964947527.jpg',
             'images/naeze/bottle_atelier_duo_1795964950688.jpg',
         ];
+        $fallbackIndex = intval($product->id)
+            % count($fallbackImages);
+
         if (!empty($product->image)) {
             $imgUrl = \Illuminate\Support\Str::startsWith($product->image, ['http', 'images/', '/'])
                 ? asset($product->image)
                 : asset('storage/' . $product->image);
         } else {
-            $imgUrl = asset($fallbackImages[$product->id \% count($fallbackImages)]);
+            $imgUrl = asset($fallbackImages[$fallbackIndex]);
         }
-        $inStock = !isset($product->stock) \vert{}\vert{}$product->stock > 0;
+
+        $inStock = ($product->stock ?? 1) > 0;
     @endphp
 
     <div class="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 lg:px-12">
@@ -31,12 +35,12 @@
         </div>
 
         <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-            <!-- Left: Monochrome Bottle Editorial Photo -->
+            <!-- Left: Bottle Photo -->
             <div class="lg:col-span-6">
                 <div class="aspect-[4/5] w-full overflow-hidden bg-neutral-100 border border-neutral-200">
                     <img src="{{ $imgUrl }}"
                          alt="{{ $product->name }}"
-                         class="h-full w-full object-cover grayscale contrast-[1.04] hover:grayscale-0 transition duration-700">
+                         class="h-full w-full object-cover transition duration-700">
                 </div>
             </div>
 
@@ -59,7 +63,7 @@
                         <span class="bg-neutral-950 px-3 py-1 text-[10px] tracking-[0.14em] text-white uppercase">
                             Sold Out
                         </span>
-                    @elseif(isset($product->stock) &&$product->stock <= 5)
+                    @elseif(($product->stock ?? 99) <= 5)
                         <span class="border border-neutral-950 px-3 py-1 text-[10px] tracking-[0.14em] text-neutral-950 uppercase">
                             Only {{ $product->stock }} Left
                         </span>
@@ -99,7 +103,7 @@
                     </a>
                 </div>
 
-                <!-- Concise Specs -->
+                <!-- Specs -->
                 <div class="mt-10 grid grid-cols-3 gap-4 border-t border-neutral-200 pt-6 text-center">
                     <div>
                         <span class="block text-[10px] tracking-[0.14em] text-neutral-400 uppercase">Concentration</span>

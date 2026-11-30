@@ -3,12 +3,37 @@
 @section('title', 'NAEZE — Scent Is Your Signature')
 
 @section('content')
+    <style>
+        .naeze-card .naeze-img-default,
+        .naeze-card .naeze-img-hover {
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .naeze-card .naeze-img-hover {
+            opacity: 0;
+        }
+        .naeze-card:hover .naeze-img-default {
+            opacity: 0;
+            transform: scale(1.05);
+        }
+        .naeze-card:hover .naeze-img-hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+    </style>
+
     @php
         $fallbackImages = [
             'images/naeze/bottle_noir_faceted_1795964949523.jpg',
             'images/naeze/bottle_ivory_minimal_1795964948866.jpg',
             'images/naeze/bottle_obsidian_dark_1795964947527.jpg',
             'images/naeze/bottle_atelier_duo_1795964950688.jpg',
+        ];
+        $fallbackHoverImages = [
+            'images/naeze/story_editorial_atelier_1795964948478.jpg',
+            'images/naeze/bottle_atelier_duo_1795964950688.jpg',
+            'images/naeze/bottle_ivory_minimal_1795964948866.jpg',
+            'images/naeze/bottle_obsidian_dark_1795964947527.jpg',
         ];
     @endphp
 
@@ -54,7 +79,7 @@
         </div>
     </section>
 
-    <!-- 2. SIGNATURE PERFUME COLLECTION -->
+    <!-- 2. SIGNATURE PERFUME COLLECTION (WITH HOVER CROSSFADE) -->
     <section id="collection" class="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-neutral-200 pb-8 mb-12">
             <div>
@@ -62,81 +87,96 @@
                 <h2 class="mt-2 font-editorial text-4xl sm:text-5xl font-light text-neutral-950">Curated Extraits</h2>
             </div>
             <p class="text-xs text-neutral-500 max-w-sm">
-                Each composition is bottled in small runs and designed to wear solo or paired in the NAEZE Layering Lab.
+                Hover over any bottle to preview its editorial wear profile, or select a scent to inspect its full note pyramid.
             </p>
         </div>
 
-        <div class="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             @forelse($products as $index => $product)
                 @php
-                    if ($product->image) {
+                    // Primary studio bottle photo
+                    if (!empty($product->image)) {
                         $imgUrl = \Illuminate\Support\Str::startsWith($product->image, ['http', 'images/', '/'])
                             ? asset($product->image)
                             : asset('storage/' . $product->image);
                     } else {
                         $imgUrl = asset($fallbackImages[$index % count($fallbackImages)]);
                     }
+
+                    // Secondary hover / lifestyle photo
+                    if (!empty($product->hover_image)) {
+                        $hoverImgUrl = \Illuminate\Support\Str::startsWith($product->hover_image, ['http', 'images/', '/'])
+                            ? asset($product->hover_image)
+                            : asset('storage/' . $product->hover_image);
+                    } else {
+                        $hoverImgUrl = asset($fallbackHoverImages[$index % count($fallbackHoverImages)]);
+                    }
                 @endphp
 
-                <div class="group flex flex-col">
-                    <!-- Product Image -->
-                    <a href="{{ route('products.show', $product->id) }}" class="relative block aspect-[3/4] overflow-hidden bg-neutral-100">
+                <div class="flex flex-col">
+                    <!-- Dual-Image Crossfade Card -->
+                    <a href="{{ route('products.show', $product->id) }}"
+                       class="naeze-card relative block aspect-[3/4] w-full overflow-hidden rounded-xl bg-neutral-900">
+
+                        <!-- Layer 1: Default Bottle Image -->
                         <img src="{{ $imgUrl }}"
                              alt="{{ $product->name }}"
-                             class="h-full w-full object-cover grayscale contrast-[1.04] transition duration-500 group-hover:scale-105 group-hover:grayscale-0">
+                             class="naeze-img-default h-full w-full object-cover">
 
-                        <span class="font-mono-num absolute top-4 left-4 bg-white/90 px-2.5 py-1 text-[10px] tracking-[0.14em] text-neutral-900 uppercase">
-                            No. {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
-                        </span>
+                        <!-- Layer 2: Hover Lifestyle Image -->
+                        <img src="{{ $hoverImgUrl }}"
+                             alt="{{ $product->name }} lifestyle view"
+                             class="naeze-img-hover absolute inset-0 h-full w-full object-cover">
 
+                        <!-- Layer 3: Bottom Dark Gradient -->
+                        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 via-black/35 to-transparent"></div>
+
+                        <!-- Sold Out Badge -->
                         @if(isset($product->stock) && $product->stock <= 0)
-                            <span class="absolute top-4 right-4 bg-neutral-950 px-2.5 py-1 text-[10px] tracking-[0.14em] text-white uppercase">
+                            <span class="absolute top-4 right-4 z-10 rounded bg-black/80 px-2.5 py-1 text-[10px] tracking-[0.14em] text-white uppercase">
                                 Sold Out
                             </span>
                         @endif
-                    </a>
 
-                    <!-- Product Details -->
-                    <div class="mt-5 flex flex-1 flex-col justify-between">
-                        <div>
-                            <div class="flex items-baseline justify-between gap-2">
-                                <a href="{{ route('products.show', $product->id) }}" class="font-editorial text-2xl text-neutral-950 hover:underline underline-offset-4">
-                                    {{ $product->name }}
-                                </a>
-                                <span class="font-mono-num text-xs text-neutral-900">
-                                    RM {{ number_format($product->price, 2) }}
-                                </span>
+                        <!-- Layer 4: Fixed Bottom-Left Overlay Text -->
+                        <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-white">
+                            <div class="flex items-center gap-1.5 text-[11px] text-white/90">
+                                <span class="tracking-widest">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                                <span class="text-white/75">{{ $product->gender_category ?? 'Unisex' }}</span>
                             </div>
 
-                            <p class="mt-1 text-[11px] tracking-[0.14em] text-neutral-400 uppercase">
-                                {{ $product->gender_category ?? 'Unisex' }} &middot; Extrait de Parfum
-                            </p>
+                            <h3 class="mt-1.5 font-sans text-lg font-bold tracking-[0.06em] uppercase text-white">
+                                {{ $product->name }}
+                            </h3>
 
-                            <p class="mt-3 text-xs leading-relaxed text-neutral-600 line-clamp-2">
-                                {{ $product->description }}
-                            </p>
+                            <div class="mt-0.5 flex items-center justify-between text-xs text-white/80">
+                                <span>Extrait de Parfum &middot; 50ml</span>
+                                <span class="font-mono-num font-medium text-white">RM {{ number_format($product->price, 2) }}</span>
+                            </div>
                         </div>
+                    </a>
 
-                        <!-- Add to Bag Button -->
-                        <div class="mt-5 pt-4 border-t border-neutral-100">
-                            @if(!isset($product->stock) || $product->stock > 0)
-                                <form action="{{ route('cart.add', $product->id) }}" method="POST">
-                                    @csrf
-                                    <button type="submit" class="w-full border border-neutral-950 bg-white py-2.5 text-[11px] tracking-[0.16em] uppercase text-neutral-950 hover:bg-neutral-950 hover:text-white transition">
-                                        Add to Bag
-                                    </button>
-                                </form>
-                            @else
-                                <button disabled class="w-full border border-neutral-200 bg-neutral-100 py-2.5 text-[11px] tracking-[0.16em] uppercase text-neutral-400 cursor-not-allowed">
-                                    Out of Stock
+                    <!-- Add to Bag Button -->
+                    <div class="mt-3">
+                        @if(!isset($product->stock) || $product->stock > 0)
+                            <form action="{{ route('cart.add', $product->id) }}" method="POST">
+                                @csrf
+                                <button type="submit"
+                                        class="w-full rounded-lg border border-neutral-950 bg-white py-2.5 text-[11px] tracking-[0.16em] uppercase text-neutral-950 hover:bg-neutral-950 hover:text-white transition">
+                                    Add to Bag
                                 </button>
-                            @endif
-                        </div>
+                            </form>
+                        @else
+                            <button disabled
+                                    class="w-full rounded-lg border border-neutral-200 bg-neutral-100 py-2.5 text-[11px] tracking-[0.16em] uppercase text-neutral-400 cursor-not-allowed">
+                                Out of Stock
+                            </button>
+                        @endif
                     </div>
                 </div>
             @empty
                 <div class="col-span-full py-16 text-center text-sm text-neutral-500">
-                    No fragrances in the catalog yet. Add your first perfume from the Owner Dashboard.
+                    No fragrances in the catalog yet.
                 </div>
             @endforelse
         </div>

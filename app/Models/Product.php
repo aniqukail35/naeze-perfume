@@ -16,5 +16,6 @@ class Product extends Model
         'gender_category',
         'stock',
         'image',
+        'hover_image',
     ];
 }
