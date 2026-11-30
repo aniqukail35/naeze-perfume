@@ -71,11 +71,12 @@
                 </div>
             </div>
 
-            <div class="relative min-h-[420px] bg-neutral-100 lg:col-span-6 lg:border-l lg:border-neutral-200">
-                <img src="{{ asset('images/naeze/hero_campaign_bottle_1795964946291.jpg') }}"
-                     alt="NAEZE Extrait de Parfum Campaign"
-                     class="h-full w-full object-cover grayscale contrast-[1.04]">
-            </div>
+            <div class="relative h-[460px] lg:h-[640px] overflow-hidden bg-neutral-950 lg:col-span-6 lg:border-l lg:border-neutral-200">
+    <video autoplay loop muted playsinline class="h-full w-full object-cover">
+        <source src="{{ asset('videos/hero.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>
         </div>
     </section>
 
