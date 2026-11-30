@@ -13,6 +13,7 @@
 
     <style>
         html {
+            
             scroll-behavior: smooth;
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: #ffffff;
@@ -29,18 +30,15 @@
 </head>
 <body class="bg-white text-neutral-950 antialiased selection:bg-neutral-950 selection:text-white min-h-screen flex flex-col">
 
-    <!-- Top Announcement Bar -->
-    <div class="bg-neutral-950 text-neutral-200 text-center py-2 px-4 text-[11px] tracking-[0.14em] uppercase">
-        Complimentary shipping across Malaysia on orders above RM 150
-    </div>
-
     <!-- Sticky Monochrome Navbar -->
     <header class="sticky top-0 z-40 border-b border-neutral-200 bg-white/95 backdrop-blur-sm">
         <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
             <!-- Brand Wordmark -->
-            <a href="{{ url('/') }}" class="font-editorial text-2xl font-medium tracking-[0.26em] text-neutral-950">
-                NAEZE
-            </a>
+            <a href="{{ url('/') }}" class="flex items-center shrink-0">
+    <img src="{{ asset('images/naeze/logo2.jpeg') }}"
+         alt="NAEZE Perfumes"
+         class="h-11 sm:h-12 w-auto object-contain mix-blend-multiply">
+        </a>
         @if(auth()->check() && auth()->user()->role === 'admin')
     <a href="{{ route('admin.dashboard') }}"
        class="border border-neutral-950 bg-neutral-950 px-3.5 py-1.5 text-[10px] tracking-[0.16em] text-white uppercase hover:bg-neutral-800 transition">
