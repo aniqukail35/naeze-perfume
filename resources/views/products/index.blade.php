@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'NAEZE — Scent Is Your Signature')
+@section('title', 'NAEZE')
 
 @section('content')
     <style>

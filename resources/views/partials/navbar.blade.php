@@ -9,7 +9,7 @@
 
 <nav style="background: #111; color: #fff; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-radius: 6px;">
     <div style="font-weight: bold; font-size: 18px; letter-spacing: 1px;">
-        <a href="/" style="color: #fff; text-decoration: none;">NAEZE PERFUMES</a>
+        <a href="/"><img src="{{ asset('images/naeze/logo2.jpeg') }}" alt="NAEZE PERFUMES" style="height: 40px;"></a>
     </div>
     <div style="display: flex; gap: 20px; align-items: center;">
         <a href="/" style="color: #ccc; text-decoration: none; font-size: 14px; font-weight: bold;">Storefront</a>
