@@ -40,7 +40,12 @@
             <a href="{{ url('/') }}" class="font-editorial text-2xl font-medium tracking-[0.26em] text-neutral-950">
                 NAEZE
             </a>
-
+        @if(auth()->check() && auth()->user()->role === 'admin')
+    <a href="{{ route('admin.dashboard') }}"
+       class="border border-neutral-950 bg-neutral-950 px-3.5 py-1.5 text-[10px] tracking-[0.16em] text-white uppercase hover:bg-neutral-800 transition">
+        Admin Dashboard
+    </a>
+@endif
             <!-- Center Navigation -->
             <nav class="hidden md:flex items-center gap-8 text-xs tracking-[0.14em] uppercase text-neutral-600">
                 <a href="{{ url('/') }}" class="hover:text-neutral-950 transition {{ request()->is('/') ? 'text-neutral-950 font-semibold' : '' }}">Home</a>
