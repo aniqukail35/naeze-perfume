@@ -42,18 +42,12 @@
         <div class="mx-auto grid max-w-[1440px] grid-cols-1 items-stretch lg:grid-cols-12">
             <div class="flex flex-col justify-between px-5 py-14 sm:px-8 lg:col-span-6 lg:px-12 lg:py-24">
                 <div class="text-xs tracking-[0.18em] text-neutral-500 uppercase">
-                    Collection 01 &middot; Extrait de Parfum
                 </div>
 
                 <div class="my-10 lg:my-14">
                     <h1 class="font-editorial font-light tracking-[-0.02em] text-neutral-950 leading-[0.98]" style="font-size: clamp(2.85rem, 5.4vw, 4.9rem);">
                         SCENT IS YOUR SIGNATURE.
                     </h1>
-                    <p class="mt-7 max-w-md text-[15px] leading-relaxed text-neutral-600">
-                        NAEZE is an independent luxury fragrance house built on architectural restraint.
-                        Small-batch extraits formulated to sit close to skin and linger long after you leave the room.
-                    </p>
-
                     <div class="mt-10 flex flex-wrap items-center gap-4">
                         <a href="#collection" class="bg-neutral-950 text-white px-7 py-4 text-xs tracking-[0.16em] uppercase hover:bg-neutral-800 transition">
                             Explore Collection &rarr;
@@ -65,9 +59,8 @@
                 </div>
 
                 <div class="flex flex-wrap gap-x-8 gap-y-2 border-t border-neutral-100 pt-6 text-[11px] tracking-[0.14em] text-neutral-500 uppercase">
-                    <span>50ml Extrait Concentration</span>
+                    <span>30ml & 10ml  Extrait Concentration</span>
                     <span>{{ $products->count() }} Signature Scents</span>
-                    <span>Crafted for Layering</span>
                 </div>
             </div>
 
@@ -84,12 +77,8 @@
     <section id="collection" class="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-neutral-200 pb-8 mb-12">
             <div>
-                <p class="text-[11px] tracking-[0.18em] text-neutral-500 uppercase">The Permanent Collection</p>
-                <h2 class="mt-2 font-editorial text-4xl sm:text-5xl font-light text-neutral-950">Curated Extraits</h2>
+                <h2 class="mt-2 font-editorial text-4xl sm:text-5xl font-light text-neutral-950">Permanent Collection</h2>
             </div>
-            <p class="text-xs text-neutral-500 max-w-sm">
-                Hover over any bottle to preview its editorial wear profile, or select a scent to inspect its full note pyramid.
-            </p>
         </div>
 
         <div class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -192,7 +181,6 @@
                      class="h-full w-full object-cover grayscale contrast-[1.04]">
             </div>
             <div class="lg:col-span-6 flex flex-col justify-center px-5 py-16 sm:px-10 lg:px-16">
-                <p class="text-[11px] tracking-[0.18em] text-neutral-500 uppercase">Bespoke Scent Architecture</p>
                 <h2 class="mt-3 font-editorial text-4xl sm:text-5xl font-light text-neutral-950 leading-tight">
                     Compose Your Own Layering Accord.
                 </h2>

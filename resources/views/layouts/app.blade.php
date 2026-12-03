@@ -111,10 +111,11 @@
         <div class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12">
             <div class="grid grid-cols-1 gap-12 md:grid-cols-12">
                 <div class="md:col-span-5">
-                    <a href="{{ url('/') }}" class="font-editorial text-3xl font-medium tracking-[0.26em] text-neutral-950">NAEZE</a>
-                    <p class="mt-4 max-w-xs text-xs leading-relaxed text-neutral-600">
-                        Contemporary monochrome fragrance house. Small-batch extrait de parfums composed for deliberate wear and personal layering.
-                    </p>
+                   <a href="{{ url('/') }}" class="flex items-center shrink-0">
+    <img src="{{ asset('images/naeze/logo2.jpeg') }}"
+         alt="NAEZE Perfumes"
+         class="h-21 sm:h-20S w-auto object-contain mix-blend-multiply">
+        </a>
                 </div>
                 <div class="md:col-span-3">
                     <h3 class="text-[11px] font-medium tracking-[0.16em] text-neutral-400 uppercase font-sans">House</h3>
@@ -129,13 +130,11 @@
                     <ul class="mt-4 space-y-2.5 text-sm text-neutral-700">
                         <li><a href="{{ route('orders.history') }}" class="hover:text-neutral-950">My Order History</a></li>
                         <li><a href="{{ route('cart.index') }}" class="hover:text-neutral-950">Shopping Bag</a></li>
-                        <li class="text-xs text-neutral-400 pt-2">concierge@naeze.com · Malaysia</li>
                     </ul>
                 </div>
             </div>
             <div class="mt-14 border-t border-neutral-100 pt-6 flex flex-col sm:flex-row justify-between text-[11px] tracking-[0.12em] text-neutral-400 uppercase">
                 <span>&copy; {{ date('Y') }} NAEZE Perfumes. All rights reserved.</span>
-                <span>Small-Batch Extrait de Parfum</span>
             </div>
         </div>
     </footer>
